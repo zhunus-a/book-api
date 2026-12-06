@@ -4,16 +4,24 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: book-api                         # 1. your service's name, e.g. notes
+  template:
+    metadata:
+      labels:
+        app: book-api
 spec:
   replicas: 2                     # 2. how many copies? at least 2 - one may fail while one serves
   selector:
     matchLabels:
       app: book-api                      # 3. the label this Deployment owns
-  template:
-    metadata:
-      labels:
-        app: book-api                  # 4. the label every Pod gets - the same as 3
-    spec:
+template:
+  metadata:
+    labels:
+      app: book-api
+    annotations:
+      prometheus.io/scrape: "true"
+      prometheus.io/port: "8080"
+      prometheus.io/path: "/metrics"
+  spec:
       securityContext:
         runAsNonRoot: true           # 5. refuse to start as root (week 5: USER 1000:1000)
         seccompProfile:
