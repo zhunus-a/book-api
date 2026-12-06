@@ -1,7 +1,8 @@
 from flask import Flask, jsonify
 
 app = Flask(__name__)
-
+from metrics import add_metrics
+add_metrics(app)
 books = [
     {
         "id": 1,
