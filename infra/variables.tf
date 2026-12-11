@@ -4,7 +4,7 @@ variable "image" {
   type        = string
   # BLANK 4 - your M3 image, tagged with a FULL commit SHA that is in your package.
   # Lowercase owner and repository. Never :latest.
-  default = "ghcr.io/zhunus-a/book-api:b59edf20744c13bdee2200a6922e9adaeee91f70"
+  default = "ghcr.io/zhunus-a/book-api:119082711c6b7185f3cc5125f466c38863413c69"
 }
 
 variable "internal_port" {
