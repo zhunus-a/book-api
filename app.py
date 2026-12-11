@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 from metrics import add_metrics
@@ -203,13 +203,21 @@ def home():
 @app.route("/healthz")
 def health():
     return "OK", 200
-
-
 @app.route("/books")
 def get_books():
-    return jsonify(books)
+    title = request.args.get("title")
+    if title is None:
+        return jsonify(books)
 
+    for book in books:
+        if book["title"].lower() == title.lower():
+            text = (
+                f'This book is "{book["title"]}" and its author is {book["author"]}. '
+                f'The book was published in {book["year"]}'
+            )
+            return text, 200, {"Content-Type": "text/plain; charset=utf-8"}
 
+    return jsonify({"error": "Book not found"}), 404
 @app.route("/books/<int:book_id>")
 def get_book(book_id):
     for book in books:
@@ -217,8 +225,6 @@ def get_book(book_id):
             return jsonify(book)
 
     return jsonify({"error": "Book not found"}), 404
-
-
 if __name__ == "__main__":
     import os
 
