@@ -1,10 +1,10 @@
-# M5 starter. Copy to argocd/application.yaml in YOUR project and fill every blank (____).
-# The comment next to a blank is the question. Every blank is a decision from Monday.
+# Argo CD Application (GitOps): Argo CD watches this repository and keeps the cluster
+# equal to the k8s/ folder on the main branch.
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: book-api                     # 1. this app's name in Argo CD, e.g. notes
-  namespace: argocd                # 2. the namespace where Argo CD looks for Applications
+  namespace: argocd                # 2.
 spec:
   project: default               # Argo CD's built-in project (the marker uses a strict one)
   source:
