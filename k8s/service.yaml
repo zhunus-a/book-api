@@ -1,0 +1,12 @@
+# One stable name in front of the Book API Pods: Pods come and go, the Service stays.
+apiVersion: v1
+kind: Service
+metadata:
+  name: book-api             
+spec:
+  selector:
+    app: book-api           
+  ports:
+    - name: http
+      port: 80           # the Service's own port: http://book-api/ means port 80
+      targetPort: http   # the container port named "http" (8080)

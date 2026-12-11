@@ -1,6 +1,17 @@
-from flask import Flask, jsonify
+import os
+
+from flask import Flask, jsonify, request
+
+from metrics import add_metrics
+
+GREETING = os.environ.get("GREETING", "Welcome")
+API_KEY = os.environ.get("API_KEY", "")
 
 app = Flask(__name__)
+add_metrics(app)
+
+if not API_KEY:
+    app.logger.warning("API_KEY is not configured")
 
 books = [
     {
@@ -184,11 +195,9 @@ books = [
         "year": 1994
     }
 ]
-
-
 @app.route("/")
 def home():
-    return "Welcome to the Book API"
+    return f"{GREETING} to the Book API"
 
 
 @app.route("/healthz")
@@ -198,7 +207,19 @@ def health():
 
 @app.route("/books")
 def get_books():
-    return jsonify(books)
+    title = request.args.get("title")
+    if title is None:
+        return jsonify(books)
+
+    for book in books:
+        if book["title"].lower() == title.lower():
+            text = (
+                f'This book is "{book["title"]}" and its author is {book["author"]}. '
+                f'The book was published in {book["year"]}'
+            )
+            return text, 200, {"Content-Type": "text/plain; charset=utf-8"}
+
+    return jsonify({"error": "Book not found"}), 404
 
 
 @app.route("/books/<int:book_id>")
@@ -211,8 +232,6 @@ def get_book(book_id):
 
 
 if __name__ == "__main__":
-    import os
-
     port = int(os.environ.get("PORT", 8080))
 
     app.run(host="0.0.0.0", port=port)

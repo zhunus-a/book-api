@@ -1,0 +1,20 @@
+# Argo CD Application (GitOps): Argo CD watches this repository and keeps the cluster
+# equal to the k8s/ folder on the main branch.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: book-api                     # 1. this app's name in Argo CD, e.g. notes
+  namespace: argocd                # 2.
+spec:
+  project: default               # Argo CD's built-in project (the marker uses a strict one)
+  source:
+    repoURL: https://github.com/zhunus-a/book-api  # 3. YOUR repository: public, https
+    targetRevision: main        # 4. the branch Argo CD follows: the one you merge into
+    path: k8s                   # 5. the folder with your M4 manifests
+  destination:
+    server: https://kubernetes.default.svc   # "this cluster": the one Argo CD runs in
+    namespace: default              # 6. where your app runs: where you deployed it in Week 9
+  syncPolicy:
+    automated:                   # pull automatically: nobody presses "Sync"
+      prune: true                # 7. delete from the cluster what you delete from Git?
+      selfHeal: true             # 8. undo changes made by hand in the cluster?

@@ -1,0 +1,8 @@
+# Settings for the Book API, kept outside the image so they can change without a rebuild.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: book-api-config           
+data:
+  PORT: "8080"           
+  GREETING: "Welcome"           
