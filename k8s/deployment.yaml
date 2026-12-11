@@ -28,7 +28,7 @@ spec:
 
       containers:
         - name: app
-          image: ghcr.io/zhunus-a/book-api:fad7bd699844fdc06a4e51a33c42bc9dc9f3a7ee
+          image: ghcr.io/zhunus-a/book-api:119082711c6b7185f3cc5125f466c38863413c69
           imagePullPolicy: IfNotPresent
 
           ports:
